@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Présentoir A5</title>
+<link rel="stylesheet" href="/css/app.css?v=2">
+<script src="/config.js?v=2"></script>
+<script src="/js/i18n.js?v=2"></script>
+<script src="/js/core.js?v=2"></script>
+<script src="/vendor/qrcode/qrcode-1.4.4.js"></script>
+<script src="/js/stand.js?v=2" defer></script>
+</head>
+<body class="stand-page">
+<div class="stand-tools"><button class="btn" type="button" id="print">Imprimer (A5) · طباعة</button></div>
+<section class="stand">
+  <div>
+    <img class="logo" data-brand-logo alt="">
+    <div class="bname" data-brand-name></div>
+  </div>
+  <div>
+    <div class="scan-fr">Scannez pour votre carte fidélité</div>
+    <div class="scan-ar">امسح الرمز للحصول على بطاقة الوفاء</div>
+  </div>
+  <div class="qrwrap"><canvas id="qr"></canvas></div>
+  <div>
+    <div class="sub" id="sub"></div>
+    <div class="url" id="url"></div>
+  </div>
+</section>
+</body>
+</html>

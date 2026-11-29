@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5E4B">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/icons/icon-192.png">
+<link rel="stylesheet" href="/css/app.css?v=2">
+<script src="/config.js?v=2"></script>
+<script src="/js/i18n.js?v=2"></script>
+<script src="/js/core.js?v=2"></script>
+<script src="/vendor/supabase/supabase-2.117.2.js"></script>
+<script src="/js/staff-common.js?v=2"></script>
+<title>Équipe</title>
+<script src="/js/staff-team.js?v=2" defer></script>
+</head>
+<body>
+<span data-title="team_title" hidden></span>
+<header class="topbar">
+  <span class="brand"><img data-brand-logo alt=""><span data-brand-name></span></span>
+  <span class="spacer"></span>
+  <button class="btn light" type="button" data-lang-toggle></button>
+  <button class="btn light" type="button" id="logout" data-i18n="logout" hidden></button>
+</header>
+<nav class="tabs" id="tabs" hidden>
+  <a href="/staff/" data-tab="scan" data-i18n="nav_scan"></a>
+  <a href="/staff/dashboard/" data-tab="dashboard" data-i18n="nav_dashboard" data-owner hidden></a>
+  <a href="/staff/team/" data-tab="team" data-i18n="nav_team" data-owner hidden></a>
+</nav>
+<main class="wrap">
+  <h1 data-i18n="team_title"></h1>
+  <div id="list" class="stack"></div>
+
+  <form class="card" id="add-form" novalidate>
+    <h2 data-i18n="team_add"></h2>
+    <div class="field"><label for="n-name" data-i18n="display_name"></label><input id="n-name" type="text" maxlength="60" required autocomplete="off"></div>
+    <div class="field"><label for="n-email" data-i18n="email"></label><input id="n-email" type="email" maxlength="254" required autocomplete="off" inputmode="email"></div>
+    <div class="field"><label for="n-pass" data-i18n="password"></label><input id="n-pass" type="password" minlength="10" maxlength="72" required autocomplete="new-password"><p class="hint" data-i18n="password_min"></p></div>
+    <div class="field"><label for="n-role" data-i18n="role"></label>
+      <select id="n-role"><option value="staff" data-i18n="role_staff"></option><option value="owner" data-i18n="role_owner"></option></select></div>
+    <div class="alert" id="add-err" role="alert" hidden></div>
+    <button class="btn block" type="submit" id="add-btn" data-i18n="team_add"></button>
+  </form>
+</main>
+</body>
+</html>

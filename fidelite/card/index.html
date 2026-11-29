@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5E4B">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ma carte fidélité</title>
+<link rel="manifest" href="/manifest.webmanifest" id="manifest-link">
+<link rel="icon" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="stylesheet" href="/css/app.css?v=2">
+<script src="/config.js?v=2"></script>
+<script src="/js/i18n.js?v=2"></script>
+<script src="/js/core.js?v=2"></script>
+<script src="/vendor/qrcode/qrcode-1.4.4.js"></script>
+<script src="/js/card.js?v=2" defer></script>
+</head>
+<body>
+<span data-title="card_title" hidden></span>
+<header class="topbar">
+  <span class="brand"><img data-brand-logo alt=""><span data-brand-name></span></span>
+  <span class="spacer"></span>
+  <button class="btn light" type="button" data-lang-toggle></button>
+</header>
+
+<main class="wrap">
+  <p class="center muted" id="loading" data-i18n="loading"></p>
+
+  <div id="not-found" class="card center stack" hidden>
+    <p data-i18n="card_not_found"></p>
+    <a class="btn block" href="/join/" data-i18n="card_create"></a>
+  </div>
+  <div id="net-error" class="card center stack" hidden>
+    <p data-i18n="error_network"></p>
+    <button class="btn block" type="button" id="retry" data-i18n="retry"></button>
+  </div>
+
+  <div id="card" class="stack" hidden>
+    <section class="loyalty" aria-live="polite">
+      <div class="head">
+        <img data-brand-logo alt="">
+        <div>
+          <div class="name" data-brand-name></div>
+          <div class="who" id="hello"></div>
+        </div>
+      </div>
+      <div class="stamps" id="stamps"></div>
+      <div class="progress-text" id="progress"></div>
+      <div class="reward-line" id="reward-line"></div>
+      <div class="reward-ready" id="reward-ready" hidden></div>
+    </section>
+
+    <section class="qr-box">
+      <canvas id="qr" aria-label="QR code"></canvas>
+      <p class="small muted" id="qr-hint" data-i18n="card_show_qr"></p>
+    </section>
+
+    <section class="card stack small">
+      <div id="last-visit"></div>
+      <div id="rewards-used" class="muted"></div>
+    </section>
+
+    <section class="stack">
+      <button class="btn block accent" type="button" id="install" hidden data-i18n="card_install"></button>
+      <p class="alert info small" id="install-ios" hidden data-i18n="card_install_ios"></p>
+      <!-- Version 2: wallet passes. Shown only when config.features.wallet = true. -->
+      <div id="wallet" class="row" hidden>
+        <button class="btn ghost grow" type="button" id="wallet-google" data-i18n="wallet_google" disabled></button>
+        <button class="btn ghost grow" type="button" id="wallet-apple" data-i18n="wallet_apple" disabled></button>
+      </div>
+      <p class="small muted center" data-i18n="card_keep_link"></p>
+      <div class="row">
+        <button class="btn ghost grow" type="button" id="copy-link" data-i18n="card_copy_link"></button>
+        <button class="btn ghost grow" type="button" id="share-link" data-i18n="card_share" hidden></button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="foot"><a href="/privacy/" data-i18n="join_privacy"></a></footer>
+</body>
+</html>
