@@ -1,7 +1,7 @@
 /* Service worker: makes the card installable and opens fast. Never caches API answers (always fresh stamps). */
-var VERSION = 'loyalty-v2';
-var SHELL = ['/card/', '/join/', '/css/app.css?v=2', '/config.js?v=2', '/js/i18n.js?v=2', '/js/core.js?v=2',
-             '/js/card.js?v=2', '/js/join.js?v=2', '/vendor/qrcode/qrcode-1.4.4.js'];
+var VERSION = 'loyalty-v3';
+var SHELL = ['/card/', '/join/', '/css/app.css?v=3', '/config.js?v=3', '/js/i18n.js?v=3', '/js/core.js?v=3', '/js/demo.js?v=3',
+             '/js/card.js?v=3', '/js/join.js?v=3', '/vendor/qrcode/qrcode-1.4.4.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

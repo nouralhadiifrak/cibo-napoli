@@ -79,6 +79,7 @@
 
   // ---------- API: public functions (publishable key only, no login)
   function rpc(name, args) {
+    if (window.DemoBackend) return window.DemoBackend.rpc(name, args); // demo mode (no Supabase)
     var url = C.supabase.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + name;
     return fetch(url, {
       method: 'POST',
@@ -98,6 +99,7 @@
   // ---------- API: staff (Supabase Auth session; needs vendor/supabase loaded on the page)
   var client = null;
   function sb() {
+    if (window.DemoBackend) return window.DemoBackend.client; // demo mode (no Supabase)
     if (!client) {
       client = window.supabase.createClient(C.supabase.url, C.supabase.publishableKey, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'loyalty-staff-auth' }

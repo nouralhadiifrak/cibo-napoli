@@ -10,6 +10,17 @@ It's a **template**: each new client gets one `config.js`, one Supabase project 
 - Languages: French (default) and Arabic (right to left).
 - Demo restaurant in this folder: **Dar Zitoun** (made up).
 
+## Demo mode (no Supabase)
+
+Leave `supabase.url` and `supabase.publishableKey` **empty** in `config.js` (the default here) and the site runs with
+no database. `js/demo.js` plays the database in the browser with 40 demo customers, using the same rules (unique
+phone, full card, owner-only pages). The time limit between stamps is 1 minute instead of 3 hours.
+- Deploy to Vercel (Root Directory `fidelite`) and show it from **one phone**: data stays on each device.
+- Logins: `proprietaire@demo.ma` / `demo1234` (owner) and `personnel@demo.ma` / `demo1234` (staff).
+- Ready cards: `/card/#DEMOcardAmina7sur10xxxxxxxxxxxxxxxxxxxxxxxx` (7/10), `/card/#DEMOcardYoussefPleinxxxxxxxxxxxxxxxxxxxxxxx` (full).
+- A yellow bar says "Mode démo" and has a **Réinitialiser** button.
+- For a real client, fill in the two Supabase values and follow "New client" below.
+
 ---
 
 ## Pages

@@ -21,7 +21,8 @@ if (!Number.isInteger(n) || n < 1 || n > 50) errors.push('loyalty.stampsRequired
 const cd = Number(C.loyalty?.cooldownMinutes);
 if (!Number.isInteger(cd) || cd < 0 || cd > 10080) errors.push('loyalty.cooldownMinutes must be 0..10080');
 for (const l of C.languages || []) if (!['fr', 'ar'].includes(l)) errors.push('languages: only fr and ar');
-const placeholder = url.includes('YOUR-PROJECT-REF') || key.includes('REPLACE_ME');
+const demo = !url && !key;  // both empty → DEMO MODE (js/demo.js), no database
+const placeholder = demo || url.includes('YOUR-PROJECT-REF') || key.includes('REPLACE_ME');
 const blocking = errors.filter((e) => !(placeholder && e.startsWith('supabase')));
 if (blocking.length) { console.error('config.js problems:\n - ' + blocking.join('\n - ')); process.exit(1); }
 
@@ -43,14 +44,14 @@ const manifest = {
 writeFileSync(`${root}/manifest.webmanifest`, JSON.stringify(manifest, null, 2) + '\n');
 
 // ---------- vercel.json (security headers)
-const supa = placeholder ? 'https://*.supabase.co' : url.replace(/\/+$/, '');
+const supa = demo ? '' : placeholder ? 'https://*.supabase.co' : url.replace(/\/+$/, '');
 const csp = (extra = {}) => [
   "default-src 'self'",
   "script-src 'self'",
   `style-src 'self'${extra.inlineStyle ? " 'unsafe-inline'" : ''}`,
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${supa}`,
+  `connect-src 'self'${supa ? ' ' + supa : ''}`,
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -115,4 +116,5 @@ select * from public.settings;
 writeFileSync(`${root}/supabase/02_settings.sql`, sql);
 
 console.log('OK: manifest.webmanifest, vercel.json, supabase/02_settings.sql written for "' + C.business.name + '".');
-if (placeholder) console.log('NOTE: supabase.url / publishableKey are still placeholders. Fill them before deploying.');
+if (demo) console.log('DEMO MODE: no Supabase. Data lives in each browser (js/demo.js). Fill supabase.url + publishableKey for a real client.');
+else if (placeholder) console.log('NOTE: supabase.url / publishableKey are still placeholders. Fill them before deploying.');

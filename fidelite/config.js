@@ -49,9 +49,10 @@ window.APP_CONFIG = {
   // Spam protection for /join (checked by the database)
   rateLimit: { perIp10Min: 3, perIpDay: 10, globalHour: 150 },
 
+  // Leave both EMPTY for DEMO MODE: no database, demo data in the browser (js/demo.js).
   supabase: {
-    url: 'https://YOUR-PROJECT-REF.supabase.co',
-    publishableKey: 'sb_publishable_REPLACE_ME'
+    url: '',                                   // e.g. 'https://abcd.supabase.co'
+    publishableKey: ''                         // e.g. 'sb_publishable_...'
   },
 
   features: {

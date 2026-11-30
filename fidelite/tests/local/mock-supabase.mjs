@@ -117,7 +117,7 @@ http.createServer(async (req, res) => {
     if (!existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end(readFileSync(path.join(root, '404.html'))); }
     applyHeaders(res, p);
     let body = readFileSync(file);
-    if (p === '/config.js') { // point the site at this mock instead of a real Supabase project
+    if (p === '/config.js' && !process.env.DEMO) { // point the site at this mock instead of a real Supabase project
       body = body.toString().replace(/url: '[^']*'/, `url: '${ORIGIN}'`).replace(/publishableKey: '[^']*'/, `publishableKey: '${KEY}'`);
     }
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });

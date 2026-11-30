@@ -37,7 +37,7 @@ code=$(call POST /rest/v1/rpc/get_card '{"p_token":"AAAAAAAAAAAAAAAAAAAAAAAAAAAA
 if grep -q not_found /tmp/rp.body; then echo "  DENIED  a guessed token reads nothing"; pass=$((pass+1)); else echo "  !! guessed token: $(cat /tmp/rp.body)"; fail=$((fail+1)); fi
 if [ -n "${TOKEN:-}" ]; then
   call POST /rest/v1/rpc/get_card "{\"p_token\":\"$TOKEN\"}" >/dev/null
-  if grep -q '"ok":true' /tmp/rp.body && ! grep -qE '"(phone|email|id|card_token)"' /tmp/rp.body; then
+  if grep -qE '"ok": ?true' /tmp/rp.body && ! grep -qE '"(phone|email|id|card_token)"' /tmp/rp.body; then
     echo "  OK      own card readable with its token, without phone/e-mail/id: $(head -c 200 /tmp/rp.body)"; pass=$((pass+1))
   else echo "  !! own card: $(cat /tmp/rp.body)"; fail=$((fail+1)); fi
 fi
