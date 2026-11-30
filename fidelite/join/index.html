@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5E4B">
+<title>Carte fidélité</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="stylesheet" href="/css/app.css?v=3">
+<script src="/config.js?v=3"></script>
+<script src="/js/i18n.js?v=3"></script>
+<script src="/js/core.js?v=3"></script>
+<script src="/js/demo.js?v=3"></script>
+<script src="/js/join.js?v=3" defer></script>
+</head>
+<body>
+<span data-title="join_title" hidden></span>
+<header class="topbar">
+  <span class="brand"><img data-brand-logo alt=""><span data-brand-name></span></span>
+  <span class="spacer"></span>
+  <button class="btn light" type="button" data-lang-toggle></button>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="logo" data-brand-logo alt="">
+    <h1 data-i18n="join_title"></h1>
+    <p class="muted" id="intro"></p>
+  </div>
+
+  <div class="alert info" id="have-card" hidden>
+    <span data-i18n="join_have_card"></span>
+    <a href="/" id="open-card" data-i18n="join_open_card"></a>
+  </div>
+
+  <form class="card" id="join-form" novalidate autocomplete="on">
+    <div class="field">
+      <label for="phone" data-i18n="join_phone"></label>
+      <input id="phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" data-i18n-ph="join_phone_hint">
+    </div>
+    <div class="field">
+      <label for="first_name" data-i18n="join_name"></label>
+      <input id="first_name" name="given-name" type="text" autocomplete="given-name" required maxlength="50">
+    </div>
+    <div class="field">
+      <label for="email" data-i18n="join_email"></label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254">
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="check"><input id="consent" type="checkbox"><span data-i18n="join_consent"></span></label>
+      <p class="hint" data-i18n="join_consent_hint"></p>
+    </div>
+    <p class="small"><a href="/privacy/" data-i18n="join_privacy"></a></p>
+    <div class="alert" id="err" role="alert" hidden></div>
+    <button class="btn block big" type="submit" id="submit" data-i18n="join_submit"></button>
+  </form>
+</main>
+<footer class="foot"><a href="/privacy/" data-i18n="join_privacy"></a></footer>
+</body>
+</html>

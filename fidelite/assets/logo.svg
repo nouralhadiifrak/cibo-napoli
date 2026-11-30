@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dar Zitoun (démo)">
+  <rect width="512" height="512" rx="112" fill="#1F5E4B"/>
+  <path d="M256 92c-62 0-112 50-112 112v216h224V204c0-62-50-112-112-112z" fill="#F7F3EC"/>
+  <path d="M256 128c-44 0-80 36-80 80v176h160V208c0-44-36-80-80-80z" fill="#1F5E4B"/>
+  <g fill="#E0A43A">
+    <ellipse cx="226" cy="250" rx="20" ry="34" transform="rotate(-28 226 250)"/>
+    <ellipse cx="288" cy="232" rx="20" ry="34" transform="rotate(30 288 232)"/>
+    <ellipse cx="236" cy="322" rx="20" ry="34" transform="rotate(-32 236 322)"/>
+    <ellipse cx="282" cy="300" rx="20" ry="34" transform="rotate(26 282 300)"/>
+  </g>
+  <path d="M256 196v190" stroke="#F7F3EC" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="300" cy="352" r="16" fill="#F7F3EC"/>
+</svg>
